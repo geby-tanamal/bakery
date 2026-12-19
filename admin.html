@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body>
+<header><h1>Admin Toko Geby</h1><a href="index.html">Lihat toko</a></header>
+<main>
+<div id="login" class="panel login"><h2>Login Admin</h2>
+<form id="lf" class="f"><input id="u" placeholder="Username" required autocomplete="username">
+<div class="pw"><input id="pw" type="password" placeholder="Password" required autocomplete="current-password"><button type="button" class="eye" aria-label="Lihat/sembunyikan password" title="Lihat password">👁</button></div>
+<button>Masuk</button><div class="err" id="er"></div></form></div>
+<div id="app" class="hide">
+<div class="panel"><h3>Kategori Kue</h3>
+<form id="cf" class="row"><input id="cn" placeholder="Kategori baru (mis. Kue Ulang Tahun)" required style="flex:1;min-width:200px"><button>Tambah kategori</button></form>
+<ul class="cl" id="cl"></ul></div>
+<div class="panel"><h3>Tambah / Edit Kue</h3>
+<form id="kf" class="f"><input type="hidden" name="id">
+<input name="nama" placeholder="Nama kue" required><select name="kategori" id="kt" required></select>
+<input name="harga" type="number" min="0" placeholder="Harga (Rp)" required>
+<b>Gambar utama</b> <span class="cat">(tampil di katalog &amp; detail)</span>
+<input type="file" id="fg" accept="image/*"><div id="pg" class="thumbs"></div>
+<input id="ug" placeholder="atau isi path/URL gambar utama (mis. img/brownies.jpg)">
+<b>Galeri detail</b> <span class="cat">(opsional, boleh pilih banyak; tampil di halaman detail)</span>
+<input type="file" id="fgal" accept="image/*" multiple><div id="pgal" class="thumbs"></div>
+<textarea name="deskripsi" placeholder="Deskripsi" rows="3"></textarea>
+<label><input type="checkbox" name="tersedia" checked> Tersedia</label>
+<div class="row"><button>Simpan</button><button type="reset" class="alt">Batal</button></div></form></div>
+<div class="panel"><h3>Daftar Kue</h3>
+<input id="sk" placeholder="Cek kode pesanan atau cari nama (contoh: K0001)" style="width:100%;margin-bottom:10px"><div style="overflow:auto"><table><thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p id="dr" class="cat"></p>
+<div class="row"><button id="exp">Export kue.json</button>
+<label class="alt" style="padding:9px 12px;border:1.5px solid var(--te);border-radius:8px;color:var(--te);cursor:pointer">Import JSON<input type="file" id="imp" accept=".json" hidden></label>
+<button class="alt" id="rst">Reset draft</button><button class="del" id="out">Logout</button></div></div>
+<details class="panel"><summary style="cursor:pointer;font-weight:700;color:var(--br)">Publikasikan ke Toko <span class="cat" style="text-transform:none;letter-spacing:0;font-weight:400">(dipakai nanti, setelah toko ada di GitHub)</span></summary><br>
+<p class="cat" style="text-transform:none;letter-spacing:0">Isi sekali saja. Setelah itu, setiap kali kamu menyimpan kue atau kategori, perubahan otomatis dikirim dan tampil di toko pengunjung.</p>
+<div style="display:grid;gap:10px"><input id="rp" placeholder="Repo GitHub, contoh: budi/toko-kue">
+<div class="pw"><input id="tk" type="password" placeholder="Token GitHub (izin Contents: Read and write)" autocomplete="off"><button type="button" class="eye" aria-label="Lihat/sembunyikan token" title="Lihat token">👁</button></div>
+<label class="cat" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="rm"> Ingat token di perangkat ini (jangan dicentang di komputer umum)</label>
+<div class="row"><button id="pub" type="button">Kirim ulang ke toko</button><a href="index.html?preview=1" target="_blank"><button type="button" class="alt">Pratinjau toko (draft)</button></a></div>
+<div id="ps" class="cat" style="text-transform:none;letter-spacing:0"></div></div></details>
+</div></main>
+<div id="toast"></div>
+<script src="js/store.js"></script><script src="js/admin.js"></script></body></html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cek File Toko</title>
+<style>body{font-family:system-ui,sans-serif;max-width:660px;margin:30px auto;padding:0 14px;line-height:1.5}li{margin:7px 0}.ok{color:#2b8a3e}.no{color:#c92a2a;font-weight:700}code{background:#eee;padding:1px 5px;border-radius:4px}</style></head><body>
+<h2>Pemeriksaan file toko</h2><p id="al"></p><ul id="o"><li>Memeriksa...</li></ul><p id="r"></p>
+<script>
+const C={
+"index.html":['class="chips"'],"produk.html":['id="p"'],"admin.html":['id="cl"','id="cf"'],
+"css/style.css":[".chips",".dt{"],
+"js/store.js":["Store.load","const kode"],"js/user.js":["Store.load","produk.html?id="],
+"js/produk.js":["kode(k)"],"js/admin.js":["autoPub","data-dc"]};
+const o=document.getElementById("o"),r=document.getElementById("r");
+if(location.protocol==="file:")document.getElementById("al").innerHTML='<b class="no">Halaman ini dibuka lewat file:///</b>. Jalankan lewat server: <code>python -m http.server 8000</code>, lalu buka <code>http://localhost:8000/cek.html</code>.';
+const add=(c,t)=>{const li=document.createElement("li");li.className=c;li.textContent=t;o.appendChild(li)};
+(async()=>{o.innerHTML="";let bad=0;
+ for(const f in C){try{const x=await fetch(f+"?"+Date.now(),{cache:"no-store"});
+  if(!x.ok){add("no","❌ "+f+" : TIDAK DITEMUKAN di folder ini");bad++;continue}
+  const t=await x.text(),m=C[f].filter(s=>!t.includes(s));
+  m.length?(add("no","❌ "+f+" : versi LAMA, ganti dengan yang terbaru"),bad++):add("ok","✅ "+f)}
+ catch(e){add("no","❌ "+f+" : gagal dibaca");bad++}}
+ try{const d=await (await fetch("data/kue.json?"+Date.now(),{cache:"no-store"})).json();
+  Array.isArray(d.kategori)&&Array.isArray(d.kue)?add("ok","✅ data/kue.json ("+d.kue.length+" kue, "+d.kategori.length+" kategori)"):(add("no","❌ data/kue.json : format LAMA, ganti dengan yang terbaru"),bad++)}
+ catch(e){add("no","❌ data/kue.json : tidak bisa dibaca / formatnya rusak");bad++}
+ r.innerHTML=bad?'<b class="no">Ada '+bad+' file bermasalah.</b> Ganti file bertanda ❌ dengan yang dari <code>toko-kue.zip</code> terbaru, lalu tekan Ctrl+F5.':'<b class="ok">Semua file sudah versi terbaru.</b> Kalau toko masih bermasalah, tekan F12, buka tab Console, lalu kirim tulisan merahnya.'})();
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+"kategori":["Kue Ulang Tahun","Kue Kering","Brownies","Tart","Cake"],
+"kue":[
+{"id":1,"nama":"Brownies Cokelat","kategori":"Brownies","harga":45000,"gambar":"","galeri":[],"deskripsi":"Brownies fudgy dengan cokelat premium.","tersedia":true},
+{"id":2,"nama":"Red Velvet Cake","kategori":"Kue Ulang Tahun","harga":180000,"gambar":"","galeri":[],"deskripsi":"Cake red velvet lembut dengan cream cheese frosting.","tersedia":true},
+{"id":3,"nama":"Tart Buah","kategori":"Tart","harga":120000,"gambar":"","galeri":[],"deskripsi":"Tart dengan aneka buah segar dan custard.","tersedia":false},
+{"id":4,"nama":"Nastar Keju","kategori":"Kue Kering","harga":85000,"gambar":"","galeri":[],"deskripsi":"Nastar renyah isi selai nanas, toples 500 gr.","tersedia":true}
+]}
